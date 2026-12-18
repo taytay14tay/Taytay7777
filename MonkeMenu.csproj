@@ -1,1 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>MonkeMenu</AssemblyName>
+    <RootNamespace>MonkeMenu</RootNamespace>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <!-- Все DLL из папки libs/ подключаются как ссылки (код игры, Unity, MelonLoader, Photon) -->
+  <ItemGroup>
+    <LibDlls Include="libs/*.dll" />
+    <Reference Include="@(LibDlls)">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
 
