@@ -86,12 +86,13 @@ namespace GillaScan
             {
                 "/sdcard/Download/gilla_dump.txt",
                 "/storage/emulated/0/Download/gilla_dump.txt",
-                Path.Combine(MelonUtils.BaseDirectory, "gilla_dump.txt")
+                Path.Combine(AppContext.BaseDirectory, "gilla_dump.txt")
             };
             foreach (var p in paths)
             {
                 try
                 {
+                
                     File.WriteAllText(p, sb.ToString());
                     LoggerInstance.Msg("Saved: " + p);
                     return;
