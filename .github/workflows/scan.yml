@@ -1,1 +1,24 @@
+name: scan
 
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.x'
+
+      - name: Build
+        run: dotnet build scan/GillaScan.csproj -c Release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GillaScan
+          path: scan/bin/Release/net6.0/GillaScan.dll
+          
